@@ -1,44 +1,50 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { PortfolioMode, usePortfolioMode } from "@/components/ui/PortfolioModeProvider";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { usePortfolioMode } from "./PortfolioModeProvider";
 
-type ModeToggleProps = {
-  className?: string;
-};
-
-export default function ModeToggle({ className = "" }: ModeToggleProps) {
+export default function ModeToggle() {
   const t = useTranslations("shell.toggle");
   const { mode, setMode } = usePortfolioMode();
-
-  const modes: PortfolioMode[] = ["visual", "shell"];
+  const router = useRouter();
+  const path = usePathname();
 
   return (
-    <div
-      className={`inline-flex items-center rounded-full border border-white/10 bg-cosmic-900/70 p-1 shadow-lg shadow-cosmic-900/30 backdrop-blur-xl ${className}`}
-      aria-label={t("label")}
-    >
-      {modes.map((item) => {
-        const active = mode === item;
-
-        return (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setMode(item)}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-              active
-                ? item === "shell"
-                  ? "bg-accent-cyan/15 text-accent-cyan shadow-[0_0_20px_rgba(6,182,212,0.22)]"
-                  : "bg-accent-blue/15 text-accent-blue-light"
-                : "text-muted hover:text-foreground"
-            }`}
-            aria-pressed={active}
+    <div className="mode-switch" role="group" aria-label={t("label")}>
+      {(["visual", "shell"] as const).map((item) => (
+        <button
+          key={item}
+          type="button"
+          aria-pressed={mode === item}
+          onClick={() => {
+            setMode(item);
+            if (path !== "/") router.push("/?mode=" + item);
+            else window.scrollTo({ top: 0, behavior: "instant" });
+          }}
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            aria-hidden
           >
-            {t(item)}
-          </button>
-        );
-      })}
+            {item === "visual" ? (
+              <path
+                d="M2.5 2.5h5.9v5.9H2.5zM11.6 2.5h5.9v5.9h-5.9zM2.5 11.6h5.9v5.9H2.5zM11.6 11.6h5.9v5.9h-5.9z"
+                strokeLinejoin="round"
+              />
+            ) : (
+              <path d="m3 5 5 5-5 5m7 0h7" />
+            )}
+          </svg>
+          {t(item)}
+        </button>
+      ))}
     </div>
   );
 }

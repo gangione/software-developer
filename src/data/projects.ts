@@ -1,11 +1,27 @@
 export const projects = [
   {
+    key: "reconciliations",
+    slug: "conciliaciones",
+    url: "https://polymorphgroup.ai/soluciones/conciliaciones",
+    image: "/images/projects/conciliaciones.webp",
+    badge: "fde",
+    featured: true,
+  },
+  {
+    key: "packages",
+    slug: "paquetes",
+    url: "https://polymorphgroup.ai/soluciones/paquetes",
+    image: "/images/projects/paquetes.webp",
+    badge: "fde",
+    featured: true,
+  },
+  {
     key: "trackSigne",
     slug: "track-signe",
     url: "https://track-signe.com/",
     image: "/images/projects/track-signe.png",
     badge: "founder",
-    featured: true,
+    featured: false,
   },
   {
     key: "caucionesDigital",
@@ -13,7 +29,7 @@ export const projects = [
     url: "https://cauciones.com/cauciones-digital/",
     image: "/images/projects/cauciones-digital.png",
     badge: "techLead",
-    featured: true,
+    featured: false,
   },
   {
     key: "ggmFitness",
@@ -31,6 +47,6 @@ export const projects = [
     image: "/images/projects/pampazon.png",
     badge: "developer",
     github: "https://github.com/gangione/Pampazon",
-    featured: true,
+    featured: false,
   },
 ] as const;

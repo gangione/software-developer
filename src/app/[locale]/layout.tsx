@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import PortfolioChrome from "@/components/ui/PortfolioChrome";
 import { PortfolioModeProvider } from "@/components/ui/PortfolioModeProvider";
@@ -11,8 +11,8 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
@@ -30,12 +30,11 @@ const personSchema = {
   "@type": "Person",
   name: "Gabriel Angione",
   url: baseUrl,
-  jobTitle: "Software Architect",
-  worksFor: {
-    "@type": "Organization",
-    name: "Tec Solutions",
-    url: "https://tecsolutions.com.ar/",
-  },
+  jobTitle: ["Co-founder & Forward Deployment Engineer", "Tech Lead"],
+  worksFor: [
+    { "@type": "Organization", name: "Polymorph Group", url: "https://polymorphgroup.ai/" },
+    { "@type": "Organization", name: "Tec Solutions", url: "https://tecsolutions.com.ar/" },
+  ],
   sameAs: [
     "https://github.com/gangione",
     "https://www.linkedin.com/in/gabriel-angione/",
@@ -117,7 +116,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script

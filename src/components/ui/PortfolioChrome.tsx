@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { ReactNode } from "react";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
@@ -11,15 +12,17 @@ export default function PortfolioChrome({ children }: { children: ReactNode }) {
   const isVisual = mode === "visual";
 
   return (
-    <>
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      {isVisual && (
-        <>
-          <ScrollToTopButton />
-          <Footer />
-        </>
-      )}
-    </>
+    <MotionConfig reducedMotion="user">
+      <div className="portfolio flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        {isVisual && (
+          <>
+            <ScrollToTopButton />
+            <Footer />
+          </>
+        )}
+      </div>
+    </MotionConfig>
   );
 }

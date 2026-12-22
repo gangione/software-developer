@@ -1,4 +1,13 @@
+export const polymorphUrl = "https://polymorphgroup.ai/";
+
 export const experiences = [
+  {
+    key: "polymorph",
+    startYear: 2026,
+    endYear: null,
+    companyUrl: polymorphUrl,
+    icon: "code",
+  },
   {
     key: "tecSolutionsLead",
     startYear: 2024,

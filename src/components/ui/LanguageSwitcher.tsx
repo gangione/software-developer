@@ -21,16 +21,23 @@ export default function LanguageSwitcher() {
   return (
     <button
       onClick={toggleLocale}
-      className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-muted hover:text-foreground border border-white/10 rounded-full hover:border-accent-blue/30 transition-all"
-      aria-label={`Switch to ${locale === "en" ? "Spanish" : "English"}`}
+      className="menu-action language-switch"
+      aria-label={locale === "en" ? "Cambiar a español" : "Switch to English"}
     >
-      <span className={locale === "en" ? "text-foreground" : "text-muted"}>
-        EN
-      </span>
-      <span className="text-white/20">/</span>
-      <span className={locale === "es" ? "text-foreground" : "text-muted"}>
-        ES
-      </span>
+      <svg
+        width="16"
+        height="16"
+        aria-hidden
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+        <path d="M2 12h20" />
+      </svg>
+      {locale.toUpperCase()}
     </button>
   );
 }

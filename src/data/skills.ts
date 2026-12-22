@@ -14,7 +14,8 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "C# / .NET" },
       { name: "PHP / Laravel" },
-      { name: "Node.js / Express" },
+      { name: "Node.js / Express / NestJS" },
+      { name: "Python / FastAPI" },
       { name: "Symfony" },
       { name: "REST APIs" },
       { name: "WebSockets" },

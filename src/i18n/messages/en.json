@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Gabriel Angione — Software Architect & Builder",
-    "description": "Software Architect specializing in .NET, DDD, CQRS, and AI-driven development. Founder of Track Signe. Building scalable, knowledge-driven systems."
+    "title": "Gabriel Angione — Forward Deployment Engineer",
+    "description": "Co-founder and Forward Deployment Engineer at Polymorph Group, Tech Lead at Tec Solutions and founder of Track Signe. Selected work in bank reconciliation, travel and field verification."
   },
   "nav": {
     "about": "About",
@@ -14,30 +14,31 @@
     "contact": "Contact"
   },
   "hero": {
-    "greeting": "Hi, I'm",
     "name": "Gabriel Angione",
-    "role": "Software Architect & Builder",
-    "tagline": "I design systems, not just software. I turn complex domains into clear, scalable products built to grow.",
+    "role": "Forward Deployment Engineer",
+    "founder": "Co-founder of",
+    "location": "Buenos Aires, Argentina",
     "cta": {
-      "projects": "View Projects",
-      "contact": "Get in Touch"
+      "projects": "View projects",
+      "contact": "Get in touch"
     }
   },
   "about": {
     "title": "About Me",
-    "subtitle": "The journey of knowledge",
-    "p1": "I'm a Software Architect from Buenos Aires, Argentina, with a decade of experience spanning the entire IT spectrum — from tech support and systems administration to network engineering and full-stack development. I don't just write code: I model domains, design systems, and build software that scales with the organization it serves.",
-    "p2": "Currently at Tec Solutions, I architect and build Web APIs with C# .NET, applying clean architecture principles (DDD, MVC, BFF) and design patterns (CQRS, Mediator, Builder). I work across the full stack with Angular, React, Node.js, Laravel, and manage relational databases including MySQL, Oracle, and PostgreSQL.",
-    "p3": "I'm the founder of Track Signe, a SaaS platform for intelligent verification and tracking in public spaces using QR codes, geolocation, and photographic evidence.",
-    "p4": "My current focus is AI-driven development — leveraging AI agents in DDD/SDD workflows, experimenting with MCP tools, and building AI-integrated user interfaces for maximum efficiency.",
+    "lead": "I’m a software developer and architect based in Buenos Aires.",
+    "p1": "I started in tech support in 2016 and worked in networking and infrastructure before moving into software development. Today I’m a tech lead at Tec Solutions.",
+    "p2": "In November 2026, I co-founded Polymorph Group. As a Forward Deployment Engineer, I work with the people who reconcile accounts and put trips together to design tools around their day-to-day decisions.",
+    "p3": "I also founded Track Signe, a platform for verifying outdoor campaigns with QR codes, location data and photos.",
+    "showAvatar": "Show Gabriel Angione’s illustration",
+    "showPhoto": "Show Gabriel Angione’s photo",
     "downloadCv": "Download CV",
     "highlight": {
       "years": "10",
-      "yearsLabel": "Years of Experience",
+      "yearsLabel": "Years of experience",
       "projects": "10+",
-      "projectsLabel": "Projects Delivered",
-      "roles": "5",
-      "rolesLabel": "Career Evolutions"
+      "projectsLabel": "Projects delivered",
+      "roles": "6",
+      "rolesLabel": "Professional roles"
     }
   },
   "experience": {
@@ -45,6 +46,19 @@
     "subtitle": "A career built on continuous evolution",
     "present": "Present",
     "roles": {
+      "polymorph": {
+        "title": "Co-founder & Forward Deployment Engineer",
+        "company": "Polymorph Group",
+        "period": "Nov 2026 — Present",
+        "description": "I work with finance and travel teams to build software around their workflows. In Conciliaciones, I connect bank transactions with accounting entries. In Paquetes, I model how services, itineraries and rates come together in a travel proposal.",
+        "tags": [
+          "React",
+          "NestJS",
+          "Angular",
+          "FastAPI",
+          "PostgreSQL"
+        ]
+      },
       "tecSolutionsLead": {
         "title": "Technical Leader",
         "company": "Tec Solutions",
@@ -111,21 +125,43 @@
     }
   },
   "projects": {
-    "title": "Projects most relevant",
-    "subtitle": "From concept to production",
-    "viewProject": "View Project",
-    "viewCode": "View Code",
-    "inDevelopment": "In Development",
-    "founder": "Founder",
-    "techLead": "Tech Lead",
-    "developer": "Developer",
-    "viewCaseStudy": "View Case Study",
-    "dragHint": "Drag or scroll horizontally to browse",
+    "title": "Featured projects",
+    "carousel": "carousel",
+    "goTo": "Go to {title}",
+    "previous": "Previous project",
+    "next": "Next project",
+    "viewProject": "Visit site",
+    "viewCode": "View code",
+    "inDevelopment": "In development",
+    "viewCaseStudy": "Case study",
+    "dragHint": "Swipe or use the arrow keys to browse projects",
     "items": {
+      "reconciliations": {
+        "title": "Conciliaciones",
+        "role": "Forward Deployment Engineer",
+        "description": "Match bank transactions to ledger entries and track discrepancies.",
+        "tags": [
+          "React",
+          "TypeScript",
+          "NestJS",
+          "PostgreSQL"
+        ]
+      },
+      "packages": {
+        "title": "Paquetes",
+        "role": "Forward Deployment Engineer",
+        "description": "Build travel packages with hotels, itineraries and seasonal rates.",
+        "tags": [
+          "Angular",
+          "FastAPI",
+          "Python",
+          "PostgreSQL"
+        ]
+      },
       "trackSigne": {
         "title": "Track Signe",
         "role": "Founder & Lead Developer",
-        "description": "SaaS platform for intelligent registration and verification in public spaces. Features a mobile app with QR scanning, geolocation, and photographic evidence, plus a complete web panel for campaign management with real-time dashboards, interactive maps, and automated reports. Multi-industry: outdoor advertising, insurance claims, and municipal management.",
+        "description": "Verify outdoor campaigns from a phone with QR scans, location data and photos.",
         "tags": [
           ".NET",
           "Angular",
@@ -139,13 +175,13 @@
       "caucionesDigital": {
         "title": "Cauciones Digital",
         "role": "Tech Lead",
-        "description": "Digital platform for insurance brokers and policyholders at Aseguradores de Cauciones. Streamlined policy requests, client portfolio management, and commission tracking. Led the full development team.",
+        "description": "Manage insurance policies, client portfolios and commissions for brokers and policyholders.",
         "tags": ["Angular", "Laravel", "SQL Server", "REST API", "Azure"]
       },
       "ggmFitness": {
         "title": "GGM Fitness",
         "role": "Founder & Developer",
-        "description": "Technology platform for a calisthenics training center in Ciudadela. Innovating across all aspects and business models of fitness with integrated tech solutions. Currently in active development.",
+        "description": "Management platform for a calisthenics training center in Ciudadela.",
         "tags": [
           "Angular",
           "Node.js",
@@ -157,14 +193,13 @@
       "pampazon": {
         "title": "Pampazon",
         "role": "Developer",
-        "description": "Academic project at UBA — a warehouse and logistics management system built with C# featuring deposit management, operations module, and test case validation.",
+        "description": "Warehouse and logistics management system built at the University of Buenos Aires.",
         "tags": ["C#", "WinForms", ".NET"]
       }
     }
   },
   "techStack": {
     "title": "Tech Stack",
-    "subtitle": "Tools of the trade",
     "categories": {
       "backend": "Backend",
       "frontend": "Frontend",
@@ -176,14 +211,13 @@
   },
   "education": {
     "title": "Education",
-    "subtitle": "Foundation of knowledge",
     "items": {
       "uba": {
         "title": "BSc in Information Systems of Organizations",
         "institution": "University of Buenos Aires — Faculty of Economic Sciences",
         "period": "2015 — 2026",
         "status": "Graduate",
-        "description": "Degree program from the Faculty of Economic Sciences that combines information systems, technology, and organizational management to design business-aware software solutions.",
+        "description": "Information systems, management and technology in organizations.",
         "href": "https://economicas.uba.ar/alumnos/sistemas/",
         "cta": "View UBA program"
       },
@@ -192,7 +226,7 @@
         "institution": "Juan B. Lasalle",
         "period": "Graduated 2014",
         "status": "Completed",
-        "description": "Early foundation in economics, business administration, and accounting principles.",
+        "description": "Foundations in economics, management and accounting.",
         "href": "",
         "cta": ""
       },
@@ -201,7 +235,7 @@
         "institution": "Udemy",
         "period": "2022",
         "status": "Certified",
-        "description": "Full-stack credential focused on modern PHP, SQL, OOP, MVC, Laravel, Symfony, WordPress, and complete web application development.",
+        "description": "Web application development with PHP and relational databases.",
         "href": "https://www.udemy.com/certificate/UC-3fb6e2d1-82ba-4d7b-88bd-c983d7c5e3c5/",
         "cta": "View certificate"
       }
@@ -217,14 +251,13 @@
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Let's build something together",
-    "description": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of something great.",
-    "email": "Email",
+    "subtitle": "Let’s talk",
+    "description": "Tell me what you’d like to build or which process you’d like to improve.",
     "location": "Buenos Aires, Argentina",
-    "socialLinks": "Find me on"
-  },
-  "footer": {
-    "builtWith": "Built with Next.js, Three.js & passion for knowledge"
+    "socialLinks": "Find me on",
+    "copy": "Copy email address",
+    "copied": "Email address copied",
+    "copyError": "Select the address to copy it manually."
   },
   "scrollToTop": {
     "label": "Back to top"
@@ -243,7 +276,7 @@
       },
       "thinking": {
         "label": "Go to How I Think",
-        "description": "Mental models and system-building approach"
+        "description": "How I approach problems and make decisions"
       },
       "experience": {
         "label": "Go to Experience",
@@ -278,14 +311,6 @@
       "label": "Change display mode",
       "visual": "UI",
       "shell": "Shell"
-    },
-    "hero": {
-      "headline": "I design and build systems,\nnot just software.",
-      "summary": "I turn complex domains into clear, scalable, maintainable products: from business model to architecture, from prototype to production system.",
-      "meta": [
-        "Buenos Aires, Argentina",
-        "10+ years building software"
-      ]
     },
     "errors": {
       "unknown": "Unknown command: {command}. Type /help to see options."
@@ -333,22 +358,24 @@
       },
       "aboutMe": {
         "output": [
-          "> Software Architect from Buenos Aires, Argentina.",
-          "I model domains, design systems, and build software that scales with the organization it serves.",
-          "Currently focused on clean architecture, DDD, CQRS, AI agents, and engineering team tooling."
+          "> Gabriel Angione · Co-founder & Forward Deployment Engineer at Polymorph Group.",
+          "I build software for finance and travel teams from Buenos Aires.",
+          "Founder of Track Signe."
         ]
       },
       "projects": {
         "output": [
-          "> Track Signe - SaaS for intelligent public-space verification and registration.",
-          "> GGM Fitness - Platform for a calisthenics training center.",
-          "> Cauciones Digital - Digital platform for insurance brokers and policyholders.",
-          "> Pampazon - Academic WMS built in C# WinForms at UBA."
+          "> Conciliaciones — Bank and ledger reconciliation",
+          "> Paquetes — Travel itineraries and rates",
+          "> Track Signe — Field verification",
+          "> Cauciones Digital — Insurance policies",
+          "> GGM Fitness — Classes and memberships",
+          "> Pampazon — Warehouse management"
         ]
       },
       "stack": {
         "output": [
-          "> Backend: C#/.NET, Node.js, Laravel, Express.",
+          "> Backend: C#/.NET, NestJS, FastAPI, Laravel, Express.",
           "> Frontend: Angular, React, React Native, Next.js.",
           "> Data: PostgreSQL, MySQL, Oracle, SQL Server.",
           "> Architecture: DDD, Clean Architecture, CQRS, Mediator, BFF.",
@@ -357,7 +384,8 @@
       },
       "experience": {
         "output": [
-          "> Tec Solutions - Technical Leader, architecture, technical roadmap, and team management.",
+          "> Polymorph Group — Co-founder & Forward Deployment Engineer · Nov 2026 to present",
+          "> Tec Solutions — Tech Lead · Jun 2024 to present",
           "> Tec Solutions - Software Developer, .NET APIs, Angular, React, Laravel, and Docker.",
           "> Aseguradores de Cauciones - Programmer Analyst and Systems Administrator.",
           "Full evolution: support, infrastructure, networking, development, architecture, and leadership."
@@ -393,33 +421,121 @@
   },
   "thinking": {
     "title": "How I Think",
-    "subtitle": "Mental models behind the systems I build",
     "items": {
       "systems": {
-        "title": "Systems over Solutions",
-        "description": "Every problem is a system. I don't write code to fix a bug — I model the domain, understand the flows, and design the system on solid foundations."
+        "title": "I start by listening",
+        "description": "I ask the person doing the work to walk me through a tricky case they handled. The decisions they had to make often reveal the heart of the problem."
       },
       "ddd": {
-        "title": "DDD as a Language",
-        "description": "Domain-Driven Design isn't a pattern — it's a communication protocol. When code speaks the same language as the business, requirements, architecture, and the team all align."
+        "title": "I choose words carefully",
+        "description": "When two people use the same word to mean different things, I ask each for an example. Once we agree on what it means, I use that language in the code."
       },
       "ai": {
-        "title": "AI as a Collaborator",
-        "description": "I don't use AI as only a code generator. I use it as a thinking partner: to explore architecture decisions, challenge assumptions, and accelerate the path from idea to working software."
+        "title": "I put my ideas to the test",
+        "description": "When I’m sold on a solution, I look for a case where it might fail. I use AI to explore alternatives and weigh what we gain and lose with each one."
       },
       "buildLearn": {
-        "title": "Build to Learn",
-        "description": "The best way to understand a problem deeply is to build something that solves it. Track Signe, GGM Fitness — each project is a lab for real-world systems thinking."
+        "title": "I learn by building",
+        "description": "I build a prototype and watch someone use it without giving them instructions. If they pause at a step I thought was obvious, I know where to start simplifying."
       }
     }
   },
   "projectDetails": {
     "backToProjects": "← Back",
+    "viewProduct": "View product",
     "viewLive": "View Live",
     "viewCode": "View Code",
     "caseStudy": "Case Study",
     "downloadReport": "Download Full Report (PDF)",
     "items": {
+      "reconciliations": {
+        "headline": "Explaining the gap between a bank statement and the ledger",
+        "problem": {
+          "title": "The problem",
+          "content": "A bank deposit can have a different reference from its accounting entry. At close, the team needs to distinguish matches from amounts that still need an explanation."
+        },
+        "solution": {
+          "title": "The solution",
+          "content": "At Polymorph Group I built a workflow to import statements and ledgers, review matches and document discrepancies. Each entry stays tied to its account, organization and period."
+        },
+        "architecture": {
+          "title": "Architecture",
+          "points": [
+            "React and TypeScript for side-by-side transaction review.",
+            "NestJS API with OpenAPI contracts and PostgreSQL persistence.",
+            "An audit trail for match reviews and status changes."
+          ]
+        },
+        "decisions": {
+          "title": "Design decisions",
+          "points": [
+            "Check totals and duplicates before accepting a file.",
+            "Separate automatic matches from suggestions that need review.",
+            "Keep the evidence behind each match so a reviewer can retrace the decision."
+          ]
+        },
+        "impact": {
+          "title": "What the team can do",
+          "metrics": [
+            {
+              "value": "Import",
+              "label": "Check files before confirming an upload."
+            },
+            {
+              "value": "Reconcile",
+              "label": "Accept suggestions or link entries manually."
+            },
+            {
+              "value": "Review",
+              "label": "See open discrepancies by period."
+            }
+          ]
+        }
+      },
+      "packages": {
+        "headline": "From room rates to a travel proposal",
+        "problem": {
+          "title": "The problem",
+          "content": "Room prices depend on travel dates and occupancy. Moving a single night can change the cost of the whole package."
+        },
+        "solution": {
+          "title": "The solution",
+          "content": "At Polymorph Group I worked on an application that brings hotels, services and rate sheets together. Operators build itineraries, select included and optional services and produce travel documents."
+        },
+        "architecture": {
+          "title": "Architecture",
+          "points": [
+            "Angular for catalog editing and itinerary planning.",
+            "Python API with FastAPI and PostgreSQL.",
+            "Resumable background jobs for long-running tasks."
+          ]
+        },
+        "decisions": {
+          "title": "Design decisions",
+          "points": [
+            "Keep the reusable catalog separate from individual trips.",
+            "Attach rates to validity periods and occupancy.",
+            "Distinguish included services from optional extras in each proposal."
+          ]
+        },
+        "impact": {
+          "title": "What the team can do",
+          "metrics": [
+            {
+              "value": "Catalog",
+              "label": "Look up hotels, rooms and services."
+            },
+            {
+              "value": "Combine",
+              "label": "Arrange travel components day by day."
+            },
+            {
+              "value": "Present",
+              "label": "Generate documents with the full package details."
+            }
+          ]
+        }
+      },
       "trackSigne": {
         "headline": "Building intelligent verification for public spaces",
         "problem": {

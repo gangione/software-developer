@@ -19,15 +19,15 @@ export default function HomeExperience() {
   }
 
   return (
-    <>
+    <div className="landing">
       <Hero />
+      <Projects />
+      <Experience />
       <About />
       <Thinking />
-      <Experience />
-      <Projects />
       <TechStack />
       <Education />
       <Contact />
-    </>
+    </div>
   );
 }

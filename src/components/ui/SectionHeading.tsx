@@ -14,13 +14,12 @@ export default function SectionHeading({ title, subtitle }: SectionHeadingProps)
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="mb-16 text-center"
+      className="mb-8"
     >
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-foreground via-accent-blue-light to-foreground bg-clip-text text-transparent">
+      <h2 className="text-[clamp(24px,2.35vw,40px)] font-medium tracking-[-.05em] text-foreground">
         {title}
       </h2>
-      <p className="mt-4 text-muted text-lg">{subtitle}</p>
-      <div className="mt-6 mx-auto h-px w-24 bg-gradient-to-r from-transparent via-accent-blue to-transparent" />
+      <p className="mt-2 text-muted">{subtitle}</p>
     </motion.div>
   );
 }

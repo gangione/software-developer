@@ -59,7 +59,7 @@ export default async function ProjectDetailPage({
   const tags = tProjects.raw(`items.${key}.tags`) as string[];
 
   return (
-    <main className="pt-24 pb-20">
+    <article className="pt-24 pb-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Back */}
         <Link
@@ -70,19 +70,19 @@ export default async function ProjectDetailPage({
         </Link>
 
         {/* Hero */}
-        <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-10">
+        <div data-project={project.slug} className="case-hero relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-10">
           <Image
             src={project.image}
             alt={tProjects(`items.${key}.title`)}
             fill
-            className="object-cover object-top"
+            className={project.badge === "fde" ? "object-contain object-right pr-6" : "object-cover object-top"}
             priority
             sizes="(max-width: 1024px) 100vw, 896px"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-cosmic-900 via-cosmic-900/60 to-transparent" />
           <div className="absolute bottom-0 left-0 p-6">
             <span className="px-2.5 py-0.5 text-xs font-mono text-accent-cyan bg-accent-cyan/10 rounded-full border border-accent-cyan/20 mb-3 inline-block">
-              {t("caseStudy")}
+              {project.badge === "fde" ? "Polymorph Group" : t("caseStudy")}
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
               {tProjects(`items.${key}.title`)}
@@ -201,7 +201,7 @@ export default async function ProjectDetailPage({
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
-              {t("viewLive")}
+              {t(project.badge === "fde" ? "viewProduct" : "viewLive")}
             </a>
           )}
           {"github" in project && project.github && (
@@ -216,6 +216,6 @@ export default async function ProjectDetailPage({
           )}
         </div>
       </div>
-    </main>
+    </article>
   );
 }

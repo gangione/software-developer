@@ -1,24 +1,25 @@
 @import "tailwindcss";
+@import "./portfolio.css";
 
 @theme inline {
-  --color-background: #030014;
-  --color-foreground: #e2e8f0;
-  --color-cosmic-900: #030014;
-  --color-cosmic-800: #0a0a2e;
-  --color-cosmic-700: #12123a;
-  --color-cosmic-600: #1a1a4e;
-  --color-cosmic-500: #2d2b6b;
-  --color-accent-blue: #3b82f6;
-  --color-accent-blue-light: #60a5fa;
+  --color-background: #040609;
+  --color-foreground: #f5f6f8;
+  --color-cosmic-900: #05070b;
+  --color-cosmic-800: #10151d;
+  --color-cosmic-700: #17202c;
+  --color-cosmic-600: #212c3a;
+  --color-cosmic-500: #384150;
+  --color-accent-blue: var(--accent);
+  --color-accent-blue-light: var(--accent);
   --color-accent-gold: #f59e0b;
   --color-accent-gold-light: #fbbf24;
-  --color-accent-purple: #8b5cf6;
-  --color-accent-cyan: #06b6d4;
-  --color-surface: #0f0f2d;
-  --color-surface-light: #1a1a4e;
-  --color-muted: #94a3b8;
+  --color-accent-purple: var(--secondary);
+  --color-accent-cyan: var(--secondary);
+  --color-surface: #12161c;
+  --color-surface-light: #1d222b;
+  --color-muted: #a6adb9;
 
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
@@ -38,7 +39,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent-blue);
+  background: #315175;
   color: white;
 }
 

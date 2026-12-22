@@ -1,200 +1,138 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "@/i18n/navigation";
-import Image from "next/image";
+import { Link, usePathname } from "@/i18n/navigation";
 import CommandPalette from "./CommandPalette";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ModeToggle from "./ModeToggle";
 import { usePortfolioMode } from "./PortfolioModeProvider";
 
-const anchorItems = [
-  { key: "about", href: "/#about", command: "/about-me" },
-  { key: "thinking", href: "/#thinking", command: "help" },
-  { key: "experience", href: "/#experience", command: "/experience" },
-  { key: "projects", href: "/#projects", command: "/projects" },
-  { key: "techStack", href: "/#tech-stack", command: "/stack" },
-  { key: "education", href: "/#education", command: "/education" },
-  { key: "contact", href: "/#contact", command: "/contact" },
-];
-
-// const routeItems = [
-//   { key: "blog", href: "/blog" },
-// ];
+const sections = [
+  ["projects", "projects", "/projects"],
+  ["experience", "experience", "/experience"],
+  ["about", "about", "/about-me"],
+  ["contact", "contact", "/contact"],
+  ["thinking", "thinking", "/help"],
+  ["techStack", "tech-stack", "/stack"],
+  ["education", "education", "/education"],
+] as const;
 
 export default function Navbar() {
   const t = useTranslations("nav");
   const { mode } = usePortfolioMode();
-  const [scrolled, setScrolled] = useState(false);
+  const home = usePathname() === "/";
+  const homeUrl = "/?mode=" + mode;
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isShell = mode === "shell";
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const scroll = () => setScrolled(window.scrollY > 20);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    scroll();
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("keydown", escape);
+    };
   }, []);
 
-  function runShellCommand(command: string) {
-    window.dispatchEvent(
-      new CustomEvent("portfolio-shell-command", { detail: command })
-    );
-  }
-
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || isShell
-          ? "border-b border-white/10 bg-cosmic-900/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-cosmic-900/35 backdrop-blur-sm"
-      }`}
-    >
-      <nav className="mx-auto max-w-[92rem] px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3 xl:grid xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-6">
-          <Link href="/" className="group flex shrink-0 items-center gap-2">
-            <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full">
-              <Image
-                src="/images/avatar.png"
-                alt="Gabriel Angione"
-                width={32}
-                height={32}
-                className="h-full w-full object-cover"
-                priority
-              />
-            </div>
-            <span className="text-sm text-muted transition-colors group-hover:text-foreground sm:block">
-              gangione.dev
-            </span>
-          </Link>
-
-          <div className="hidden min-w-0 items-center justify-center gap-1 px-6 min-[1800px]:flex">
-            {anchorItems.map(({ key, href, command }) =>
-              isShell ? (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => runShellCommand(command)}
-                  className="flex h-9 flex-none items-center justify-center whitespace-nowrap rounded-lg px-3 text-center font-mono text-sm leading-none text-muted transition-colors hover:bg-white/5 hover:text-foreground"
-                >
-                  {command}
-                </button>
-              ) : (
-                <Link
-                  key={key}
-                  href={href}
-                  className="flex h-9 flex-none items-center justify-center whitespace-nowrap rounded-lg px-3 text-center font-mono text-sm leading-none text-muted transition-colors hover:bg-white/5 hover:text-foreground"
-                >
-                  {t(key)}
-                </Link>
-              )
-            )}
-            {/* {routeItems.map(({ key, href }) => (
+    <header className="portfolio-nav" data-solid={scrolled || mobileOpen}>
+      <nav className="nav-wrap">
+        <Link
+          className="portfolio-logo"
+          href={homeUrl}
+          onClick={() => {
+            setMobileOpen(false);
+            if (home) window.scrollTo({ top: 0 });
+          }}
+        >
+          <svg
+            width="33"
+            height="33"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden
+          >
+            <path
+              d="M18 0C20.8 13 23 15.2 36 18C23 20.8 20.8 23 18 36C15.2 23 13 20.8 0 18C13 15.2 15.2 13 18 0Z"
+              fill="currentColor"
+            />
+            <path
+              d="M29 2v9m-4.5-4.5h9"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+          </svg>
+          gangione.dev
+        </Link>
+        <div className="nav-links" id="portfolio-links" data-open={mobileOpen}>
+          {sections.map(([key, id, command]) =>
+            mode === "shell" && home ? (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  window.dispatchEvent(
+                    new CustomEvent("portfolio-shell-command", {
+                      detail: command,
+                    })
+                  );
+                }}
+              >
+                {command}
+              </button>
+            ) : home ? (
+              <a key={key} href={"#" + id} onClick={() => setMobileOpen(false)}>
+                {t(key)}
+              </a>
+            ) : (
               <Link
                 key={key}
-                href={href}
-                className="px-3 py-2 text-sm text-muted hover:text-foreground transition-colors rounded-lg hover:bg-white/5"
+                href={"/?mode=visual#" + id}
+                onClick={() => setMobileOpen(false)}
               >
                 {t(key)}
               </Link>
-            ))} */}
-          </div>
-
-          <div className="hidden shrink-0 items-center gap-1.5 min-[1800px]:flex">
-            <CommandPalette shortcutMedia="(min-width: 1800px)" />
-            <div className="border-l border-white/10 pl-2">
-              <LanguageSwitcher />
-            </div>
-            <ModeToggle className="ml-1" />
-          </div>
-
-          {/* Mobile toggle */}
-          <div className="flex items-center gap-2 xl:col-start-3 xl:justify-self-end min-[1800px]:hidden">
-            <CommandPalette shortcutMedia="(max-width: 1799px)" />
-            <div className="hidden sm:block">
-              <LanguageSwitcher />
-            </div>
-            <ModeToggle />
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 text-muted hover:text-foreground"
-              aria-label="Toggle menu"
+            )
+          )}
+          <Link href="/blog" onClick={() => setMobileOpen(false)}>
+            {t("blog")}
+          </Link>
+        </div>
+        <div className="nav-tools">
+          <CommandPalette />
+          <LanguageSwitcher />
+          <ModeToggle />
+          <button
+            type="button"
+            className="mobile-menu-toggle menu-action"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
+            aria-controls="portfolio-links"
+            aria-expanded={mobileOpen}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              aria-hidden
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                {mobileOpen ? (
-                  <path d="M18 6L6 18M6 6l12 12" />
-                ) : (
-                  <path d="M3 12h18M3 6h18M3 18h18" />
-                )}
-              </svg>
-            </button>
-          </div>
+              <path
+                d={mobileOpen ? "M5 5l14 14M5 19 19 5" : "M2 8h20M2 16h20"}
+              />
+            </svg>
+          </button>
         </div>
       </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="border-b border-white/10 bg-cosmic-900/95 backdrop-blur-xl min-[1800px]:hidden"
-          >
-            <div className="px-4 py-4 space-y-1">
-              <div className="mb-3">
-                <LanguageSwitcher />
-              </div>
-              {anchorItems.map(({ key, href, command }) =>
-                isShell ? (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => {
-                      runShellCommand(command);
-                      setMobileOpen(false);
-                    }}
-                    className="block w-full rounded-lg px-3 py-2 text-left font-mono text-sm text-muted hover:bg-white/5 hover:text-foreground"
-                  >
-                    {command}
-                  </button>
-                ) : (
-                  <Link
-                    key={key}
-                    href={href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-3 py-2 font-mono text-sm text-muted hover:bg-white/5 hover:text-foreground"
-                  >
-                    {t(key)}
-                  </Link>
-                )
-              )}
-              {/* {routeItems.map(({ key, href }) => (
-                <Link
-                  key={key}
-                  href={href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2 text-sm text-muted hover:text-foreground rounded-lg hover:bg-white/5"
-                >
-                  {t(key)}
-                </Link>
-              ))} */}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

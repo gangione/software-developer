@@ -4,11 +4,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     template: "%s | Gabriel Angione",
-    default: "Gabriel Angione — Software Architect & Builder",
+    default: "Gabriel Angione — Forward Deployment Engineer",
   },
   description:
-    "Software Architect specializing in .NET, DDD, CQRS, and AI-driven development. Founder of Track Signe. Building scalable, knowledge-driven systems.",
+    "Co-founder and Forward Deployment Engineer at Polymorph Group. Tech Lead at Tec Solutions and founder of Track Signe. Selected projects in banking and travel.",
   keywords: [
+    "Forward Deployment Engineer",
     "Software Architect",
     "DDD",
     "Domain Driven Design",

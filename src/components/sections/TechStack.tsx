@@ -1,58 +1,48 @@
-"use client";
-
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
-import SectionWrapper from "@/components/ui/SectionWrapper";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { skillCategories } from "@/data/skills";
+
+const symbols: Record<string, string> = {
+  backend: "M3 5h18v14H3zM6 9l3 3-3 3m6 0h5",
+  frontend: "m7.5 7-5 5 5 5M16.5 7l5 5-5 5M14 4l-4 16",
+  databases:
+    "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",
+  infrastructure: "M3 4h18v6H3zM3 14h18v6H3zM6 7h2m-2 10h2",
+  ai: "M10 4c.8 5.6 2.4 7.2 8 8-5.6.8-7.2 2.4-8 8-.8-5.6-2.4-7.2-8-8 5.6-.8 7.2-2.4 8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5",
+  networking: "M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4",
+};
 
 export default function TechStack() {
   const t = useTranslations("techStack");
-
   return (
-    <SectionWrapper id="tech-stack">
-      <SectionHeading title={t("title")} subtitle={t("subtitle")} />
-
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skillCategories.map((category, catIndex) => (
-          <motion.div
-            key={category.key}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: catIndex * 0.1 }}
-            className="group p-6 rounded-2xl bg-surface/50 border border-white/5 hover:border-accent-blue/20 transition-all backdrop-blur-sm"
-          >
-            <h3 className="text-sm font-mono uppercase tracking-wider text-accent-blue mb-4">
-              {t(`categories.${category.key}`)}
+    <section id="tech-stack" className="tools chapter layout-width">
+      <h2>{t("title")}</h2>
+      <div className="tools-grid">
+        {skillCategories.map(({ key, skills }) => (
+          <div key={key} className="tool-family">
+            <h3>
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d={symbols[key]} />
+              </svg>
+              {t("categories." + key)}
             </h3>
-
-            <div className="space-y-3">
-              {category.skills.map((skill, skillIndex) => (
-                <motion.div
-                  key={skill.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.3,
-                    delay: catIndex * 0.1 + skillIndex * 0.05,
-                  }}
-                  className="flex items-center gap-3"
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent-blue/60" />
-                  <span className="text-sm text-muted group-hover:text-foreground transition-colors">
-                    {skill.name}
-                  </span>
-                </motion.div>
+            <ul>
+              {skills.map((skill) => (
+                <li key={skill.name}>{skill.name}</li>
               ))}
-            </div>
-
-            {/* Category decoration */}
-            <div className="mt-4 h-px bg-gradient-to-r from-accent-blue/20 to-transparent" />
-          </motion.div>
+            </ul>
+          </div>
         ))}
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

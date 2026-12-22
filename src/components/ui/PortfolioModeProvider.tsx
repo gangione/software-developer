@@ -3,131 +3,79 @@
 import {
   createContext,
   ReactNode,
-  useCallback,
   useContext,
-  useMemo,
+  useEffect,
   useSyncExternalStore,
 } from "react";
 
 export type PortfolioMode = "visual" | "shell";
 
-type PortfolioModeContextValue = {
+type Controls = {
   mode: PortfolioMode;
   setMode: (mode: PortfolioMode) => void;
-  toggleMode: () => void;
 };
 
-const STORAGE_KEY = "gangione-portfolio-mode";
-
-const PortfolioModeContext = createContext<PortfolioModeContextValue | null>(
-  null
-);
-
-let currentMode: PortfolioMode = "visual";
-const listeners = new Set<() => void>();
-
-function parseMode(value: string | null): PortfolioMode | null {
-  return value === "shell" || value === "visual" ? value : null;
-}
-
-function getUrlMode() {
-  const url = new URL(window.location.href);
-  const searchMode = parseMode(url.searchParams.get("mode"));
-  if (searchMode) return searchMode;
-
-  const hash = url.hash.replace(/^#/, "");
-  if (hash.startsWith("mode=")) {
-    return parseMode(hash.replace(/^mode=/, ""));
-  }
-
-  return parseMode(hash);
-}
-
-function persistMode(mode: PortfolioMode) {
-  window.localStorage.setItem(STORAGE_KEY, mode);
-
-  const url = new URL(window.location.href);
-  if (mode === "shell") {
-    url.searchParams.set("mode", "shell");
-  } else {
-    url.searchParams.delete("mode");
-  }
-
-  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-}
-
-function getPreferredMode() {
-  if (typeof window === "undefined") {
-    return currentMode;
-  }
-
-  return (
-    getUrlMode() ??
-    parseMode(window.localStorage.getItem(STORAGE_KEY)) ??
-    currentMode
-  );
-}
+const PortfolioModeContext = createContext<Controls | null>(null);
+const changeEvent = "portfolio-mode";
+const storageKey = "gangione-portfolio-mode";
 
 function subscribe(listener: () => void) {
-  listeners.add(listener);
-  if (typeof window !== "undefined") {
-    window.setTimeout(() => {
-      const preferredMode = getPreferredMode();
-      if (preferredMode !== currentMode) {
-        currentMode = preferredMode;
-        persistMode(preferredMode);
-      }
-      listener();
-    }, 0);
-    window.addEventListener("popstate", listener);
-  }
-
+  window.addEventListener(changeEvent, listener);
+  window.addEventListener("popstate", listener);
+  window.addEventListener("hashchange", listener);
   return () => {
-    listeners.delete(listener);
-    if (typeof window !== "undefined") {
-      window.removeEventListener("popstate", listener);
-    }
+    window.removeEventListener(changeEvent, listener);
+    window.removeEventListener("popstate", listener);
+    window.removeEventListener("hashchange", listener);
   };
 }
 
-function emitModeChange() {
-  listeners.forEach((listener) => listener());
-}
-
-function setStoredMode(nextMode: PortfolioMode) {
-  currentMode = nextMode;
-  if (typeof window !== "undefined") {
-    persistMode(nextMode);
+function readMode(): PortfolioMode {
+  const url = new URL(window.location.href);
+  const param = url.searchParams.get("mode");
+  if (param === "shell" || param === "visual") return param;
+  const hash = url.hash.replace(/^#(mode=)?/, "");
+  if (hash === "shell" || hash === "visual") return hash;
+  try {
+    if (window.localStorage.getItem(storageKey) === "shell") return "shell";
+  } catch {
+    // The URL still works if browser storage is unavailable.
   }
-  emitModeChange();
-}
-
-function getServerSnapshot(): PortfolioMode {
   return "visual";
 }
 
+function setMode(mode: PortfolioMode) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("mode", mode);
+  // Both mode buttons return to the start of the selected view.
+  url.hash = "";
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event(changeEvent));
+}
+
 export function PortfolioModeProvider({ children }: { children: ReactNode }) {
-  const mode = useSyncExternalStore(
+  const mode = useSyncExternalStore<PortfolioMode>(
     subscribe,
-    getPreferredMode,
-    getServerSnapshot
+    readMode,
+    () => "visual"
   );
 
-  const setMode = useCallback((nextMode: PortfolioMode) => {
-    setStoredMode(nextMode);
-  }, []);
-
-  const toggleMode = useCallback(() => {
-    setStoredMode(mode === "shell" ? "visual" : "shell");
+  useEffect(() => {
+    // Retire the old preview parameter while preserving mode and section links.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("design")) {
+      url.searchParams.delete("design");
+      window.history.replaceState(null, "", url);
+    }
+    try {
+      if (mode === readMode()) window.localStorage.setItem(storageKey, mode);
+    } catch {
+      // Saving the preference is optional.
+    }
   }, [mode]);
 
-  const value = useMemo(
-    () => ({ mode, setMode, toggleMode }),
-    [mode, setMode, toggleMode]
-  );
-
   return (
-    <PortfolioModeContext.Provider value={value}>
+    <PortfolioModeContext.Provider value={{ mode, setMode }}>
       {children}
     </PortfolioModeContext.Provider>
   );
@@ -135,9 +83,6 @@ export function PortfolioModeProvider({ children }: { children: ReactNode }) {
 
 export function usePortfolioMode() {
   const context = useContext(PortfolioModeContext);
-  if (!context) {
-    throw new Error("usePortfolioMode must be used within PortfolioModeProvider");
-  }
-
+  if (!context) throw new Error("PortfolioModeProvider is required");
   return context;
 }
