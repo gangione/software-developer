@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { polymorphUrl } from "@/data/experience";
+import { polymorphUrl } from "@/data/timeline";
 import SpaceScene from "@/components/3d/SpaceScene";
 
 export function Identity() {

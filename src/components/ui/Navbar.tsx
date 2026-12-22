@@ -10,12 +10,11 @@ import { usePortfolioMode } from "./PortfolioModeProvider";
 
 const sections = [
   ["projects", "projects", "/projects"],
-  ["experience", "experience", "/experience"],
+  ["timeline", "timeline", "/timeline"],
   ["about", "about", "/about-me"],
   ["contact", "contact", "/contact"],
   ["thinking", "thinking", "/help"],
   ["techStack", "tech-stack", "/stack"],
-  ["education", "education", "/education"],
 ] as const;
 
 export default function Navbar() {

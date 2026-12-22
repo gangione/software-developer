@@ -6,10 +6,9 @@
   "nav": {
     "about": "About",
     "thinking": "How I Think",
-    "experience": "Experience",
+    "timeline": "Timeline",
     "projects": "Projects",
     "techStack": "Tech Stack",
-    "education": "Education",
     "blog": "Blog",
     "contact": "Contact"
   },
@@ -41,10 +40,19 @@
       "rolesLabel": "Professional roles"
     }
   },
+  "timeline": {
+    "title": "Timeline",
+    "work": "Work",
+    "education": "Education",
+    "current": "Current",
+    "previous": "Previous milestone",
+    "next": "Next milestone",
+    "goTo": "Go to {title} at {organization}",
+    "hint": "Swipe or use the arrows to explore the timeline",
+    "scroll": "Scroll down to advance",
+    "end": "Scroll down to see About Me"
+  },
   "experience": {
-    "title": "Experience",
-    "subtitle": "A career built on continuous evolution",
-    "present": "Present",
     "roles": {
       "polymorph": {
         "title": "Co-founder & Forward Deployment Engineer",
@@ -63,7 +71,7 @@
         "title": "Technical Leader",
         "company": "Tec Solutions",
         "period": "Jun 2024 — Present",
-        "description": "Technical leader and architect driving engineering culture across development teams. Own the full spectrum from knowledge management and internal documentation to hands-on architecture design, code review, and roadmap definition. Act as the single point of reference for engineering decisions, and AI-driven development practices. Mentor and manage the developer staff, aligning technical execution with business objectives.",
+        "description": "I set the technical direction for our teams and design software architecture. I review code, mentor developers and help the teams adopt better documentation practices and AI-assisted development.",
         "tags": [
           "Technical Leadership",
           "Clean Architecture",
@@ -75,7 +83,7 @@
         "title": "Software Developer",
         "company": "Tec Solutions",
         "period": "Jan 2023 — Jun 2024",
-        "description": "Development of Web APIs with C# .NET applying clean and scalable architecture patterns (DDD, MVC, BFF, CQRS, Mediator). Management of relational databases: MySQL, Oracle, PostgreSQL. Unit testing with NUnit. Maintenance and development of new features in Angular, Laravel, React, Node.js, Express and WebSockets. Dockerization of new and existing projects.",
+        "description": "I built APIs with C# and .NET, wrote tests with NUnit and extended Angular, Laravel and React applications. I also brought Docker to new and existing projects.",
         "tags": [
           "C#/.NET",
           "React",
@@ -91,7 +99,7 @@
         "title": "Programmer Analyst",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2020 — Jan 2023",
-        "description": "Led the development team of Cauciones Digital (Angular & Laravel), a tool for insurance brokers and policyholders that improved policy request processes, client portfolio management, and commissions. Built REST APIs with C# and Laravel, internal MVCs with PHP, and WordPress landing pages. Requirements analysis and ERP development with Visual Basic and SQL Server Stored Procedures.",
+        "description": "I led development of Cauciones Digital so insurance brokers could manage policies, clients and commissions. I also built APIs and worked on the company’s internal management software.",
         "tags": [
           "Angular",
           "Laravel",
@@ -105,7 +113,7 @@
         "title": "Systems Administrator",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2017 — Sep 2020",
-        "description": "Led the datacenter migration, including network equipment migration, logical network architecture redesign, and migration from third-party MPLS connectivity to VPN site-to-site tunnels with agencies across Argentina. Migrated to a hybrid environment implementing Virtual Machines, App Services, and SQL Databases in Azure, achieving better performance and reduced costs.",
+        "description": "I coordinated a data center move, redesigned the network and connected branch offices over VPNs. I moved services to a hybrid Azure environment to improve performance and reduce costs.",
         "tags": [
           "Azure",
           "VMware",
@@ -119,7 +127,7 @@
         "title": "Tech Support",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2016 — Sep 2017",
-        "description": "Internal user support intern, developing strong soft skills and technical abilities (Windows, Linux, Active Directory, Office 365) which led to being hired as a full-time employee.",
+        "description": "I started as a tech support intern and later joined the team full time. I supported employees working with Windows, Linux, Active Directory and Office 365.",
         "tags": ["Windows", "Linux", "Active Directory", "Office 365"]
       }
     }
@@ -216,18 +224,16 @@
         "title": "BSc in Information Systems of Organizations",
         "institution": "University of Buenos Aires — Faculty of Economic Sciences",
         "period": "2015 — 2026",
-        "status": "Graduate",
+        "status": "Graduated in 2026",
         "description": "Information systems, management and technology in organizations.",
-        "href": "https://economicas.uba.ar/alumnos/sistemas/",
         "cta": "View UBA program"
       },
       "bachiller": {
         "title": "High School Diploma in Economics & Administration",
         "institution": "Juan B. Lasalle",
-        "period": "Graduated 2014",
-        "status": "Completed",
+        "period": "2014",
+        "status": "Graduated",
         "description": "Foundations in economics, management and accounting.",
-        "href": "",
         "cta": ""
       },
       "udemy": {
@@ -236,7 +242,6 @@
         "period": "2022",
         "status": "Certified",
         "description": "Web application development with PHP and relational databases.",
-        "href": "https://www.udemy.com/certificate/UC-3fb6e2d1-82ba-4d7b-88bd-c983d7c5e3c5/",
         "cta": "View certificate"
       }
     }
@@ -278,9 +283,9 @@
         "label": "Go to How I Think",
         "description": "How I approach problems and make decisions"
       },
-      "experience": {
-        "label": "Go to Experience",
-        "description": "Career path and key roles"
+      "timeline": {
+        "label": "Go to Timeline",
+        "description": "Work experience and studies"
       },
       "projects": {
         "label": "Go to Projects",
@@ -328,13 +333,9 @@
         "nav": "Tech Stack",
         "description": "Technologies and tools I use to build systems."
       },
-      "experience": {
-        "nav": "Experience",
-        "description": "Companies, roles, and impact over time."
-      },
-      "education": {
-        "nav": "Education",
-        "description": "Academic background and certifications."
+      "timeline": {
+        "nav": "Timeline",
+        "description": "My work experience and education."
       },
       "contact": {
         "nav": "Contact",
@@ -348,8 +349,7 @@
           "/about-me     - About me and my principles",
           "/projects     - Selected projects",
           "/stack        - Technologies I work with",
-          "/experience   - Professional experience",
-          "/education    - Education and certifications",
+          "/timeline     - Work experience and education",
           "/contact      - Get in touch",
           "/cv           - Download CV as PDF",
           "/clear        - Clear the terminal",
@@ -380,22 +380,6 @@
           "> Data: PostgreSQL, MySQL, Oracle, SQL Server.",
           "> Architecture: DDD, Clean Architecture, CQRS, Mediator, BFF.",
           "> AI: agents, MCP, assisted development workflows."
-        ]
-      },
-      "experience": {
-        "output": [
-          "> Polymorph Group — Co-founder & Forward Deployment Engineer · Nov 2026 to present",
-          "> Tec Solutions — Tech Lead · Jun 2024 to present",
-          "> Tec Solutions - Software Developer, .NET APIs, Angular, React, Laravel, and Docker.",
-          "> Aseguradores de Cauciones - Programmer Analyst and Systems Administrator.",
-          "Full evolution: support, infrastructure, networking, development, architecture, and leadership."
-        ]
-      },
-      "education": {
-        "output": [
-          "> Graduate in Information Systems of Organizations - UBA FCE.",
-          "> Master Certification in PHP, SQL, OOP, MVC, Laravel, Symfony & WordPress - Udemy.",
-          "> High School Diploma in Economics & Administration - Juan B. Lasalle."
         ]
       },
       "contact": {

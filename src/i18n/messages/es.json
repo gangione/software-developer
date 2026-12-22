@@ -6,10 +6,9 @@
   "nav": {
     "about": "Sobre mí",
     "thinking": "Cómo pienso",
-    "experience": "Experiencia",
+    "timeline": "Trayectoria",
     "projects": "Proyectos",
     "techStack": "Tecnologías",
-    "education": "Educación",
     "blog": "Blog",
     "contact": "Contacto"
   },
@@ -41,10 +40,19 @@
       "rolesLabel": "Roles profesionales"
     }
   },
+  "timeline": {
+    "title": "Trayectoria",
+    "work": "Trabajo",
+    "education": "Educación",
+    "current": "Actual",
+    "previous": "Etapa anterior",
+    "next": "Etapa siguiente",
+    "goTo": "Ir a {title} en {organization}",
+    "hint": "Deslizá o usá las flechas para recorrer las etapas",
+    "scroll": "Seguí bajando para avanzar",
+    "end": "Seguí bajando para ver Sobre mí"
+  },
   "experience": {
-    "title": "Experiencia",
-    "subtitle": "Una carrera construida sobre evolución continua",
-    "present": "Presente",
     "roles": {
       "polymorph": {
         "title": "Cofundador y Forward Deployment Engineer",
@@ -63,7 +71,7 @@
         "title": "Líder Técnico",
         "company": "Tec Solutions",
         "period": "Jun 2024 — Presente",
-        "description": "Líder técnico y arquitecto responsable de impulsar la cultura de ingeniería en los equipos de desarrollo. Abarca desde la gestión del conocimiento y documentación interna hasta el diseño de arquitectura, revisión de código y definición del roadmap técnico. Referente técnico único para decisiones de arquitectura y prácticas de desarrollo potenciadas por IA. Mentoreo y gestión del staff de desarrolladores, alineando la ejecución técnica con los objetivos del negocio.",
+        "description": "Defino la arquitectura y el rumbo técnico de los equipos. Reviso código, acompaño a los desarrolladores e incorporo prácticas de documentación y desarrollo asistido por IA.",
         "tags": [
           "Liderazgo Técnico",
           "Arquitectura Limpia",
@@ -75,7 +83,7 @@
         "title": "Desarrollador de Software",
         "company": "Tec Solutions",
         "period": "Ene 2023 — Jun 2024",
-        "description": "Desarrollo de Web APIs con C# .NET aplicando patrones de arquitectura limpia y escalable (DDD, MVC, BFF, CQRS, Mediator). Manejo de bases de datos relacionales: MySQL, Oracle, PostgreSQL. Test unitarios con NUnit. Mantenimiento y desarrollo de nuevas funcionalidades en Angular, Laravel, React, NodeJS, Express y WebSockets. Dockerización de nuevos desarrollos y proyectos existentes.",
+        "description": "Desarrollé APIs con C# y .NET, escribí pruebas con NUnit y amplié aplicaciones en Angular, Laravel y React. También incorporé Docker a proyectos nuevos y existentes.",
         "tags": [
           "C#/.NET",
           "React",
@@ -91,7 +99,7 @@
         "title": "Analista Programador",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2020 — Ene 2023",
-        "description": "Lideré el equipo de desarrollo de Cauciones Digital (Angular y Laravel), una herramienta para productores asesores de seguros y asegurados, la cual mejoró los procesos de solicitud de pólizas, gestión de carteras de clientes y comisiones. Desarrollo de APIs REST con C# y Laravel, MVCs internos con PHP y landing pages en WordPress. Análisis de requerimientos y desarrollo de funcionalidades para el ERP con Visual Basic y Stored Procedures en SQL Server.",
+        "description": "Lideré el desarrollo de Cauciones Digital para que los productores de seguros pudieran gestionar pólizas, clientes y comisiones. También desarrollé APIs y amplié el sistema de gestión interno.",
         "tags": [
           "Angular",
           "Laravel",
@@ -105,7 +113,7 @@
         "title": "Administrador de Sistemas",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2017 — Sep 2020",
-        "description": "A cargo de la mudanza del Datacenter, la cual implicó la migración de los equipos de red, modificar la arquitectura de la red lógica, migración de servicios de conectividad (MPLS) de terceros a túneles VPN site-to-site con agencias en el interior del país. Migración a un entorno híbrido, implementando Virtual Machines, App Services y SQL Databases en Azure, logrando una mejor performance y disminuyendo los costos.",
+        "description": "Coordiné la mudanza del centro de datos, rediseñé la red y conecté las agencias mediante VPN. Migré servicios a un entorno híbrido con Azure para mejorar el rendimiento y reducir costos.",
         "tags": [
           "Azure",
           "VMware",
@@ -119,7 +127,7 @@
         "title": "Soporte Técnico",
         "company": "Aseguradores de Cauciones",
         "period": "Sep 2016 — Sep 2017",
-        "description": "Como pasante de soporte a usuarios internos, logré un gran desarrollo de habilidades blandas y técnicas (Windows, Linux, Active Directory y Office 365) las cuales me hicieron destacar para ser empleado efectivo de la compañía.",
+        "description": "Empecé como pasante de soporte técnico y luego me incorporé al equipo como empleado efectivo. Asistí a usuarios internos con Windows, Linux, Active Directory y Office 365.",
         "tags": ["Windows", "Linux", "Active Directory", "Office 365"]
       }
     }
@@ -216,18 +224,16 @@
         "title": "Licenciatura en Sistemas de Información de las Organizaciones",
         "institution": "Universidad de Buenos Aires — Facultad de Ciencias Económicas",
         "period": "2015 — 2026",
-        "status": "Licenciado",
+        "status": "Graduado en 2026",
         "description": "Formación en sistemas, gestión y tecnología aplicada a las organizaciones.",
-        "href": "https://economicas.uba.ar/alumnos/sistemas/",
         "cta": "Ver carrera en UBA"
       },
       "bachiller": {
         "title": "Bachiller en Economía y Administración",
         "institution": "Juan B. Lasalle",
-        "period": "Egresado 2014",
-        "status": "Completado",
+        "period": "2014",
+        "status": "Egresado",
         "description": "Formación en economía, administración y contabilidad.",
-        "href": "",
         "cta": ""
       },
       "udemy": {
@@ -236,7 +242,6 @@
         "period": "2022",
         "status": "Certificado",
         "description": "Desarrollo de aplicaciones web con PHP y bases de datos relacionales.",
-        "href": "https://www.udemy.com/certificate/UC-3fb6e2d1-82ba-4d7b-88bd-c983d7c5e3c5/",
         "cta": "Ver certificado"
       }
     }
@@ -278,9 +283,9 @@
         "label": "Ir a Cómo Pienso",
         "description": "Cómo abordo problemas y tomo decisiones"
       },
-      "experience": {
-        "label": "Ir a Experiencia",
-        "description": "Trayectoria profesional y roles principales"
+      "timeline": {
+        "label": "Ir a Trayectoria",
+        "description": "Experiencia laboral y formación"
       },
       "projects": {
         "label": "Ir a Proyectos",
@@ -328,13 +333,9 @@
         "nav": "Tech Stack",
         "description": "Tecnologías y herramientas que uso para crear sistemas."
       },
-      "experience": {
-        "nav": "Experience",
-        "description": "Empresas, roles e impacto a lo largo del tiempo."
-      },
-      "education": {
-        "nav": "Education",
-        "description": "Formación académica y certificaciones."
+      "timeline": {
+        "nav": "Trayectoria",
+        "description": "Mi trayectoria laboral y educativa."
       },
       "contact": {
         "nav": "Contact",
@@ -348,8 +349,7 @@
           "/about-me     - Sobre mí y mis principios",
           "/projects     - Proyectos seleccionados",
           "/stack        - Tecnologías con las que trabajo",
-          "/experience   - Experiencia profesional",
-          "/education    - Educación y certificaciones",
+          "/timeline     - Trayectoria laboral y educativa",
           "/contact      - Contacto",
           "/cv           - Descargar CV en PDF",
           "/clear        - Limpiar la terminal",
@@ -380,22 +380,6 @@
           "> Data: PostgreSQL, MySQL, Oracle, SQL Server.",
           "> Architecture: DDD, Clean Architecture, CQRS, Mediator, BFF.",
           "> AI: agentes, MCP, workflows de desarrollo asistido."
-        ]
-      },
-      "experience": {
-        "output": [
-          "> Polymorph Group — Cofundador y Forward Deployment Engineer · Nov 2026 a hoy",
-          "> Tec Solutions — Líder técnico · Jun 2024 a hoy",
-          "> Tec Solutions - Software Developer, APIs .NET, Angular, React, Laravel y Docker.",
-          "> Aseguradores de Cauciones - Analista Programador y Systems Administrator.",
-          "Evolución completa: soporte, infraestructura, redes, desarrollo, arquitectura y liderazgo."
-        ]
-      },
-      "education": {
-        "output": [
-          "> Licenciado en Sistemas de Información de las Organizaciones - UBA FCE.",
-          "> Certificación Master en PHP, SQL, POO, MVC, Laravel, Symfony y WordPress - Udemy.",
-          "> Bachiller en Economía y Administración - Juan B. Lasalle."
         ]
       },
       "contact": {

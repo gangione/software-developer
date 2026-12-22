@@ -12,7 +12,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import SpaceScene from "@/components/3d/SpaceScene";
 import { Identity } from "@/components/sections/Hero";
-import { polymorphUrl } from "@/data/experience";
+import { useTimeline } from "@/data/timeline";
 import { projects } from "@/data/projects";
 import { usePortfolioMode } from "@/components/ui/PortfolioModeProvider";
 
@@ -21,8 +21,7 @@ type ShellCommandId =
   | "aboutMe"
   | "projects"
   | "stack"
-  | "experience"
-  | "education"
+  | "timeline"
   | "contact"
   | "cv"
   | "gui";
@@ -30,7 +29,7 @@ type ShellCommandId =
 type ShellEntry = {
   id: string;
   command: string;
-  lines: ShellOutputLine[];
+  lines: ShellOutputLine[] | "timeline";
 };
 
 type ShellOutputLine = {
@@ -43,23 +42,13 @@ type ShellOutputLine = {
 type CommandCard = {
   id: ShellCommandId;
   command: string;
-  icon: "user" | "projects" | "stack" | "experience" | "education" | "contact";
+  icon: "user" | "projects" | "stack" | "timeline" | "contact";
 };
 
 const prompt = "gabriel@gangione.dev:~$";
 const cvHref = "/Gabriel_Angione_CV_2026.pdf";
 
 const shellLineLinks: Partial<Record<ShellCommandId, string[]>> = {
-  experience: [
-    polymorphUrl,
-    "https://tecsolutions.com.ar/",
-    "https://tecsolutions.com.ar/",
-    "https://cauciones.com/",
-  ],
-  education: [
-    "https://economicas.uba.ar/alumnos/sistemas/",
-    "https://www.udemy.com/certificate/UC-3fb6e2d1-82ba-4d7b-88bd-c983d7c5e3c5/",
-  ],
   contact: [
     "mailto:angionegabriel87@gmail.com",
     "https://github.com/gangione",
@@ -80,8 +69,7 @@ const commandCards: CommandCard[] = [
   { id: "aboutMe", command: "/about-me", icon: "user" },
   { id: "projects", command: "/projects", icon: "projects" },
   { id: "stack", command: "/stack", icon: "stack" },
-  { id: "experience", command: "/experience", icon: "experience" },
-  { id: "education", command: "/education", icon: "education" },
+  { id: "timeline", command: "/timeline", icon: "timeline" },
   { id: "contact", command: "/contact", icon: "contact" },
 ];
 
@@ -96,10 +84,12 @@ const commandAliases: Record<string, ShellCommandId | "clear"> = {
   "/stack": "stack",
   "/tech-stack": "stack",
   stack: "stack",
-  "/experience": "experience",
-  experience: "experience",
-  "/education": "education",
-  education: "education",
+  "/timeline": "timeline",
+  timeline: "timeline",
+  "/experience": "timeline",
+  experience: "timeline",
+  "/education": "timeline",
+  education: "timeline",
   "/contact": "contact",
   contact: "contact",
   "/cv": "cv",
@@ -206,7 +196,7 @@ function ShellIcon({ icon }: { icon: CommandCard["icon"] }) {
     );
   }
 
-  if (icon === "experience") {
+  if (icon === "timeline") {
     return (
       <svg
         width="24"
@@ -219,28 +209,8 @@ function ShellIcon({ icon }: { icon: CommandCard["icon"] }) {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-        <path d="M3 12h18" />
-      </svg>
-    );
-  }
-
-  if (icon === "education") {
-    return (
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M22 10 12 5 2 10l10 5 10-5Z" />
-        <path d="M6 12v5c2 2 10 2 12 0v-5" />
+        <path d="M2 12h20M6 12V5h4m4 14h4v-7" />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
       </svg>
     );
   }
@@ -260,6 +230,29 @@ function ShellIcon({ icon }: { icon: CommandCard["icon"] }) {
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m3 7 9 6 9-6" />
     </svg>
+  );
+}
+
+function ShellTimeline() {
+  const items = useTimeline();
+  return (
+    <ol className="shell-timeline">
+      {items.map((item) => (
+        <li key={item.key} data-kind={item.type}>
+          <span aria-hidden>{item.type === "work" ? "●" : "◇"}</span>
+          <div>
+            <span className="sr-only">{item.category} </span>
+            <span className="shell-period">{item.period}</span>
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.organization} <span aria-hidden>↗</span>
+              </a>
+            ) : item.organization}
+            <p>{item.title}{item.status && <> · {item.status}</>}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -304,7 +297,8 @@ export default function ShellHome() {
   }, [entries]);
 
   const getOutput = useCallback(
-    (commandId: ShellCommandId) => {
+    (commandId: ShellCommandId): ShellEntry["lines"] => {
+      if (commandId === "timeline") return "timeline";
       return toShellOutputLines(
         commandId,
         t.raw(`commands.${commandId}.output`) as string[],
@@ -520,7 +514,7 @@ export default function ShellHome() {
                 <p>
                   <span>{prompt}</span> {entry.command}
                 </p>
-                {entry.lines.map(renderOutputLine)}
+                {entry.lines === "timeline" ? <ShellTimeline /> : entry.lines.map(renderOutputLine)}
               </div>
             ))}
           </div>

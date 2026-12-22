@@ -11,7 +11,7 @@ import { usePortfolioMode } from "./PortfolioModeProvider";
 const commandIds = [
   "about",
   "thinking",
-  "experience",
+  "timeline",
   "projects",
   "techStack",
   "education",
@@ -24,7 +24,7 @@ type CommandId = (typeof commandIds)[number];
 const sectionTargets: Partial<Record<CommandId, string>> = {
   about: "about",
   thinking: "thinking",
-  experience: "experience",
+  timeline: "timeline",
   projects: "projects",
   techStack: "tech-stack",
   education: "education",
@@ -34,14 +34,18 @@ const sectionTargets: Partial<Record<CommandId, string>> = {
 const shellCommands: Partial<Record<CommandId, string>> = {
   about: "/about-me",
   thinking: "help",
-  experience: "/experience",
+  timeline: "/timeline",
   projects: "/projects",
   techStack: "/stack",
-  education: "/education",
+  education: "/timeline",
   contact: "/contact",
 };
 
 const cvHref = "/Gabriel_Angione_CV_2026.pdf";
+
+function normalizeSearch(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
 
 function isEscapeKey(event: Pick<KeyboardEvent, "key" | "code" | "keyCode">) {
   return (
@@ -89,15 +93,14 @@ export default function CommandPalette({ shortcutMedia }: CommandPaletteProps) {
   );
 
   const filteredCommands = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+    const normalizedQuery = normalizeSearch(query.trim());
 
     if (!normalizedQuery) {
       return commands;
     }
 
     return commands.filter((command) => {
-      const searchable =
-        `${command.label} ${command.description}`.toLowerCase();
+      const searchable = normalizeSearch(`${command.label} ${command.description}`);
       return searchable.includes(normalizedQuery);
     });
   }, [commands, query]);
@@ -197,10 +200,9 @@ export default function CommandPalette({ shortcutMedia }: CommandPaletteProps) {
       return;
     }
 
-    document.getElementById(target)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    const destination = document.getElementById(target);
+    destination?.focus({ preventScroll: true });
+    destination?.scrollIntoView({ block: "start" });
     window.history.replaceState(null, "", `#${target}`);
   }
 
