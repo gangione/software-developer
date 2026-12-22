@@ -48,7 +48,7 @@
 
     .hero {
       position: relative;
-      height: 106px;
+      height: 118px;
       background: var(--navy);
       color: #fff;
       padding: 28px 42px 0;
@@ -129,7 +129,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 20px 42px 38px;
+      padding: 24px 42px 38px;
       justify-content: space-between;
     }
 
@@ -168,7 +168,7 @@
     }
 
     .section-title {
-      margin: 8px 0 3px;
+      margin: 16px 0 9px;
       color: var(--navy);
       font-size: 15.5px;
       line-height: 1.25;
@@ -204,10 +204,10 @@
     }
 
     p {
-      margin: 0 0 7px;
+      margin: 0 0 16px;
       color: var(--text);
       font-size: 14px;
-      line-height: 1.31;
+      line-height: 1.42;
       font-weight: 400;
     }
 
@@ -270,7 +270,7 @@
     <header class="hero">
       <div class="accent"></div>
       <h1>Gabriel Enzo Angione</h1>
-      <div class="subtitle">Software Architect & Builder</div>
+      <div class="subtitle">Forward Deployment Engineer · Tech Lead</div>
       <img class="profile-photo" src="./images/profile.jpg" alt="Foto de Gabriel Enzo Angione" />
     </header>
 
@@ -304,15 +304,21 @@
         <h2 class="section-title" id="experiencia">Experiencia laboral</h2>
 
         <article class="job">
+          <h3 class="role">Cofundador y Forward Deployment Engineer <em>en Polymorph Group.</em></h3>
+          <div class="date">Noviembre 2026 → Presente</div>
+          <p>Desarrollo software junto a equipos de finanzas y turismo. En <a href="https://polymorphgroup.ai/soluciones/conciliaciones">Conciliaciones</a> conecto extractos bancarios con registros contables para revisar diferencias por período. En <a href="https://polymorphgroup.ai/soluciones/paquetes">Paquetes</a> modelo hoteles, servicios, itinerarios y tarifas para armar propuestas de viaje. Trabajo con React, NestJS, Angular, FastAPI y PostgreSQL.</p>
+        </article>
+
+        <article class="job">
           <h3 class="role">Líder Técnico (Tech Lead) <em>en Tec Solutions.</em></h3>
           <div class="date">Junio 2024 → Presente</div>
-          <p>Líder técnico y arquitecto responsable de impulsar la cultura de ingeniería en los equipos de desarrollo. Abarca desde la gestión del conocimiento y documentación interna hasta el diseño de arquitectura, revisión de código y definición del roadmap técnico. Referente técnico para decisiones de arquitectura y prácticas de diseño y desarrollo potenciadas por IA. Mentoreo y gestión del staff de desarrolladores, alineando la ejecución técnica con los objetivos del negocio. Liderazgo técnico, arquitectura limpia, agentes de IA y gestión de equipos.</p>
+          <p>Defino la arquitectura y el plan técnico de los equipos de desarrollo. Reviso código, acompaño a los desarrolladores y coordino las decisiones técnicas con los objetivos del negocio. Impulso prácticas de arquitectura limpia, documentación interna y desarrollo asistido por agentes de IA.</p>
         </article>
 
         <article class="job">
           <h3 class="role">Desarrollador de Software (Software Developer) <em>en Tec Solutions.</em></h3>
-          <div class="date">Enero 2023 → Actualidad</div>
-          <p>Desarrollo de Web APIs con C# .NET con énfasis en la aplicación de buenas prácticas para códigos con una arquitectura limpia y escalable (DDD, MVC, BFF) e implementación de patrones de diseño creacionales y de comportamiento (Singleton, Builder, CQRS, Mediator) según la necesidad. Manejo de bases de datos relacionales: MySQL, Oracle, PostgreSQL. Creación de test unitarios con NUnit. Mantenimiento y desarrollo de nuevas funcionalidades en Angular, Laravel, React, NodeJS, Express y WebSockets. Dockerización de nuevos desarrollos y proyectos existentes.</p>
+          <div class="date">Enero 2023 → Junio 2024</div>
+          <p>Desarrollé APIs con C# y .NET aplicando DDD, BFF, CQRS y Mediator. Implementé pruebas con NUnit y trabajé con MySQL, Oracle y PostgreSQL. Amplié aplicaciones en Angular, Laravel, React y Node.js, e incorporé Docker a proyectos nuevos y existentes.</p>
         </article>
 
         <article class="job">
@@ -343,6 +349,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const companyLinks = [
+        { name: "Polymorph Group", url: "https://polymorphgroup.ai/" },
         { name: "Tec Solutions", url: "https://www.tecsolutions.com.ar/es/" },
         { name: "Aseguradores de Cauciones", url: "https://www.cauciones.com/" }
       ];
